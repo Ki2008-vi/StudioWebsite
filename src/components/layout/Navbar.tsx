@@ -164,7 +164,7 @@ export default function Navbar({ currentRoute, setRoute }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-100%' }}
             transition={{ type: 'tween', duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 w-full h-screen bg-[#000000] z-40 flex flex-col justify-between p-6 pt-24"
+            className="fixed inset-0 w-full h-screen bg-[#000000] z-40 flex flex-col justify-between px-5 sm:px-6 pt-20 sm:pt-24 pb-6 sm:pb-8"
           >
             <div className="flex flex-col gap-6 mt-8">
               {navItems.map((item, idx) => {
@@ -180,7 +180,7 @@ export default function Navbar({ currentRoute, setRoute }: NavbarProps) {
                     <FlipLink
                       label={item.label}
                       onClick={() => handleNavClick(item.path)}
-                      className={`font-sans text-[32px] font-bold lowercase tracking-tight ${
+                      className={`font-sans text-[clamp(26px,8vw,36px)] font-bold lowercase tracking-tight ${
                         isActive ? 'text-white' : 'text-white/40 hover:text-white'
                       }`}
                     />

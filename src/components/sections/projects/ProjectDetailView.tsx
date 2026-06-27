@@ -57,7 +57,7 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
   return (
     <article className="w-full bg-[#000000] pt-24 pb-12 text-white">
       {/* 1. Header & Navigation Controls */}
-      <div className="px-6 lg:px-12 mb-10">
+      <div className="px-5 md:px-8 lg:px-12 mb-10">
         {/* Back Button */}
         <button
           onClick={() => setRoute({ path: 'projects' })}
@@ -82,7 +82,7 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="flex items-center gap-4 text-[13px] text-white/50 lowercase mt-4"
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] sm:text-[13px] text-white/50 lowercase mt-4"
         >
           <span>{project.category}</span>
           <span className="text-white/20">|</span>
@@ -109,42 +109,42 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
       </div>
 
       {/* 3. Narrative Overview Section (Split Grid) */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-12 md:py-24 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 border-b border-white/10">
         <div className="md:col-span-1 select-none">
           <h4 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase">
             Overview
           </h4>
         </div>
         <div className="md:col-span-2">
-          <p className="font-sans text-[16px] sm:text-[18px] text-white/80 leading-relaxed font-normal max-w-2xl text-left">
+          <p className="font-sans text-[15px] sm:text-[16px] md:text-[18px] text-white/80 leading-relaxed font-normal max-w-2xl text-left">
             {project.overview}
           </p>
         </div>
       </div>
 
       {/* 4. Structured Credits Directory */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 border-b border-white/10 text-left">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-12 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 border-b border-white/10 text-left">
         {/* Left Column: Project Details */}
         <div className="flex flex-col gap-6">
           <h4 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase select-none mb-2">
             Project Details
           </h4>
           <div className="flex flex-col">
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Client</span>
-              <span className="text-[14px] font-sans text-white">{project.client}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.client}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Release Year</span>
-              <span className="text-[14px] font-mono text-white">{project.year}</span>
+              <span className="text-[13px] sm:text-[14px] font-mono text-white">{project.year}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Category</span>
-              <span className="text-[14px] font-sans text-white">{project.category}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.category}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-b border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-b border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Distribution</span>
-              <span className="text-[14px] font-sans text-white lowercase">
+              <span className="text-[13px] sm:text-[14px] font-sans text-white lowercase text-right">
                 {project.type.join(' · ')}
               </span>
             </div>
@@ -157,25 +157,28 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
             Crew Credits
           </h4>
           <div className="flex flex-col">
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Director</span>
-              <span className="text-[14px] font-sans text-white">{project.director}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.director}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-white/10">
-              <span className="text-[11px] font-mono uppercase text-white/40">Cinematographer (DOP)</span>
-              <span className="text-[14px] font-sans text-white">{project.dop}</span>
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
+              <span className="text-[11px] font-mono uppercase text-white/40">
+                <span className="hidden sm:inline">Cinematographer (DOP)</span>
+                <span className="sm:hidden">DOP</span>
+              </span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.dop}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Film Editor</span>
-              <span className="text-[14px] font-sans text-white">{project.editor}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.editor}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Original Score</span>
-              <span className="text-[14px] font-sans text-white">{project.score}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.score}</span>
             </div>
-            <div className="flex justify-between py-3.5 border-t border-b border-white/10">
+            <div className="flex justify-between py-3 sm:py-3.5 border-t border-b border-white/10">
               <span className="text-[11px] font-mono uppercase text-white/40">Sound Designer</span>
-              <span className="text-[14px] font-sans text-white">{project.soundDesign}</span>
+              <span className="text-[13px] sm:text-[14px] font-sans text-white text-right">{project.soundDesign}</span>
             </div>
           </div>
         </div>
@@ -183,11 +186,11 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
 
       {/* 5. Volumetric Video Gallery */}
       {project.galleryVideos && project.galleryVideos.length > 0 && (
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 border-b border-white/10 text-left">
-          <h4 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase mb-10 select-none">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-12 md:py-24 border-b border-white/10 text-left">
+          <h4 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase mb-8 sm:mb-10 select-none">
             Video Gallery (Hover to preview)
           </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {project.galleryVideos.map((videoUrl, idx) => (
               <div
                 key={idx}
@@ -218,7 +221,7 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
 
       {/* 6. Production Image Grid */}
       {project.galleryImages && project.galleryImages.length > 0 && (
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 border-b border-white/10 text-left">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-16 md:py-24 border-b border-white/10 text-left">
           <h4 className="font-sans text-[11px] font-bold text-white/40 tracking-widest uppercase mb-10 select-none">
             Behind the Scenes Stills
           </h4>
@@ -292,7 +295,7 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
       )}
 
       {/* 7. Bottom Recommendations: More Projects Carousel */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 text-left">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 py-16 md:py-24 text-left">
         <div className="flex items-baseline justify-between mb-10 select-none">
           <h3 className="font-sans text-xl md:text-2xl font-bold tracking-tight text-white">
             More Projects
@@ -306,7 +309,7 @@ export default function ProjectDetailView({ slug, setRoute }: ProjectDetailViewP
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[2px] bg-white/10">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-[2px] bg-white/10">
           {nextProjects.map((nextProj) => (
             <VideoThumbnail
               key={nextProj.slug}

@@ -30,8 +30,8 @@ export default function ContactView({ setRoute }: ContactViewProps) {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#0F0F0F] text-white font-sans px-6 md:px-12 pt-62 pb-24">
-      <div className="max-w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8">
+    <div className="w-full min-h-screen bg-[#0F0F0F] text-white font-sans px-5 md:px-8 lg:px-12 pt-24 sm:pt-28 md:pt-36 lg:pt-40 pb-20 sm:pb-24">
+      <div className="max-w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8">
         
         {/* Left Column: Headings */}
         <div className="flex flex-col gap-4 pr-0 lg:pr-16">
@@ -39,7 +39,7 @@ export default function ContactView({ setRoute }: ContactViewProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="font-bold text-[clamp(56px,8vw,80px)] tracking-tighter leading-none m-0"
+            className="font-bold text-[clamp(44px,10vw,80px)] tracking-tighter leading-none m-0"
           >
             Contact Us
           </motion.h1>
@@ -57,12 +57,12 @@ export default function ContactView({ setRoute }: ContactViewProps) {
         <div className="flex flex-col w-full xl:max-w-3xl">
           
           {/* Contact Info Header */}
-          <div className="flex flex-col gap-1 pb-8 border-b border-white/10 w-full">
-            <div className="flex justify-between items-center w-full">
+          <div className="flex flex-col gap-2 pb-8 border-b border-white/10 w-full">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 w-full">
               <span className="font-medium text-[14px] text-white tracking-wide">
                 HELLO@ROLEN.STUDIO
               </span>
-              <div className="flex gap-4 text-[11px] uppercase tracking-wider text-white">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] uppercase tracking-wider text-white">
                 <a href="#" className="hover:text-white/70 transition-colors">TWITTER/X</a>
                 <a href="#" className="hover:text-white/70 transition-colors">INSTAGRAM</a>
                 <a href="#" className="hover:text-white/70 transition-colors">YOUTUBE</a>

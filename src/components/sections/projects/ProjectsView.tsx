@@ -61,7 +61,7 @@ export default function ProjectsView({ currentRoute, setRoute, initialViewMode =
   const categories: ProjectCategory[] = ['All', 'Film', 'Commercial', 'Social Media'];
 
   return (
-    <section className="w-full bg-[#0F0F0F] pt-24 lg:pt-32 px-6 lg:px-12 flex flex-col min-h-screen font-sans">
+    <section className="w-full bg-[#0F0F0F] pt-24 lg:pt-32 px-5 md:px-8 lg:px-12 flex flex-col min-h-screen font-sans">
       {/* 1. Header Typography */}
       <div className="w-full mb-16 md:mb-32 flex flex-col md:flex-row justify-between items-start md:items-end gap-10 select-none">
         <motion.h1
@@ -83,9 +83,9 @@ export default function ProjectsView({ currentRoute, setRoute, initialViewMode =
       </div>
 
       {/* 2. Controls: Filter Categories + Layout Mode Switchers */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-[2px] mb-4">
+      <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-[2px] mb-4">
         {/* Category filters */}
-        <div className="flex items-center gap-4 md:gap-6 text-[10px] md:text-[11px] tracking-[0.1em] overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-3 sm:gap-6 text-[10px] md:text-[11px] tracking-[0.1em] overflow-x-auto pb-1 sm:pb-0" style={{scrollbarWidth: 'none'}}>
           {categories.map((cat) => {
             const isSelected = activeCategory === cat;
             return (
@@ -104,7 +104,7 @@ export default function ProjectsView({ currentRoute, setRoute, initialViewMode =
         </div>
 
         {/* View Mode Switcher */}
-        <div className="flex items-center gap-4 md:gap-6 text-[10px] md:text-[11px] tracking-[0.1em] select-none pt-4 md:pt-0">
+        <div className="flex items-center gap-4 md:gap-6 text-[10px] md:text-[11px] tracking-[0.1em] select-none">
           <button
             onClick={() => setViewMode('grid')}
             className={`uppercase bg-transparent border-none outline-none cursor-pointer tracking-widest ${
@@ -159,18 +159,18 @@ export default function ProjectsView({ currentRoute, setRoute, initialViewMode =
                 onClick={() => setRoute({ path: 'project-detail', projectSlug: project.slug })}
                 onMouseEnter={() => setPreviewProject(project)}
                 onMouseLeave={() => setPreviewProject(null)}
-                className="w-full py-6 px-4 border-t border-white/10 hover:bg-white/[0.02] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer group transition-colors"
+                className="w-full py-5 px-3 sm:px-4 border-t border-white/10 hover:bg-white/[0.02] flex flex-col xs:flex-row items-start xs:items-center justify-between gap-2 cursor-pointer group transition-colors"
               >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-[11px] text-white/20 select-none">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <span className="font-mono text-[10px] sm:text-[11px] text-white/20 select-none shrink-0">
                     {project.year}
                   </span>
-                  <h3 className="font-sans text-lg sm:text-xl font-semibold text-white/70 group-hover:text-white transition-colors">
+                  <h3 className="font-sans text-base sm:text-lg md:text-xl font-semibold text-white/70 group-hover:text-white transition-colors truncate">
                     {project.title}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-8 text-[14px]">
+                <div className="flex items-center gap-4 sm:gap-8 text-[12px] sm:text-[14px] pl-6 xs:pl-0 shrink-0">
                   <span className="font-sans text-white/40 group-hover:text-white/60 transition-colors">
                     {project.category}
                   </span>

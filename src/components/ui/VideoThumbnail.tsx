@@ -62,7 +62,7 @@ export default function VideoThumbnail({ project, onClick }: VideoThumbnailProps
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
 
       {/* Info Panel: Slide up from bottom */}
-      <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex flex-col justify-end text-left select-none">
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 md:p-8 flex flex-col justify-end text-left select-none">
         {/* Animated container */}
         <motion.div
           animate={{
@@ -71,10 +71,10 @@ export default function VideoThumbnail({ project, onClick }: VideoThumbnailProps
           transition={{ duration: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
           className="flex flex-col gap-1.5"
         >
-          <span className="font-sans text-[11px] font-medium tracking-widest text-white/50 uppercase">
+          <span className="font-sans text-[10px] sm:text-[11px] font-medium tracking-widest text-white/50 uppercase">
             {project.category}
           </span>
-          <h3 className="font-sans text-xl md:text-2xl font-bold text-white tracking-tight leading-none group-hover:text-white transition-colors">
+          <h3 className="font-sans text-lg sm:text-xl md:text-2xl font-bold text-white tracking-tight leading-tight group-hover:text-white transition-colors">
             {project.title}
           </h3>
           <div className="flex items-center gap-2 mt-1">
